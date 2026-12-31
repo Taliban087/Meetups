@@ -107,6 +107,32 @@
       animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* iOS Safari safe form controls (prevent date/time overflow & overlap) */
+    input, select, textarea {
+      max-width: 100%;
+      min-width: 0;
+    }
+    input[type="date"],
+    input[type="time"] {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      line-height: 1.4;
+      background-color: #FFF8F3;
+    }
+    select {
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: #FFF8F3;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238D6E63' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px !important;
+      text-overflow: ellipsis;
+    }
+
     /* Hide scrollbar nicely on horizontal filter rows */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -137,18 +163,9 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button
-          id="openBackupBtn"
-          type="button"
-          title="Backup & Share Notes"
-          class="h-10 px-3 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] hover:bg-[#FFF0E6] text-[#6E4E3B] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
-        >
-          <span>💾</span>
-          <span class="hidden sm:inline">Backup</span>
-        </button>
-        <button
           id="openAddBtn"
           type="button"
-          class="btn-blush h-10 px-3.5 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5"
+          class="btn-blush h-10 px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5"
         >
           <span class="text-base leading-none">+</span>
           <span>New Meetup</span>
@@ -356,13 +373,13 @@
     </section>
 
     <footer class="text-center text-xs font-semibold text-[#A38477] mt-8">
-      Made with 💕 for <span id="footerNames">Main &amp; Zainab</span> • Notes stay saved on this device (use Backup to share!)
+      Made with 💕 for <span id="footerNames">Main &amp; Zainab</span> • Download backup from Settings ⚙️
     </footer>
   </div>
 
   <!-- ADD / EDIT MODAL -->
   <div id="eventModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="soft-card rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 pop-in">
+    <div class="soft-card rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 pb-6 sm:p-6 pop-in">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <span class="text-xl">💌</span>
@@ -385,22 +402,22 @@
           />
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Date *</label>
             <input
               id="evDate"
               type="date"
               required
-              class="w-full h-11 px-3 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1] focus:bg-white"
+              class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1] focus:bg-white"
             />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Time</label>
             <input
               id="evTime"
               type="time"
-              class="w-full h-11 px-3 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1] focus:bg-white"
+              class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1] focus:bg-white"
             />
           </div>
         </div>
@@ -415,12 +432,12 @@
           />
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Category</label>
             <select
               id="evCategory"
-              class="w-full h-11 px-3 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1]"
+              class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1]"
             >
               <option value="chai">☕ Coffee / Chai</option>
               <option value="dinner">🍝 Dinner Date</option>
@@ -431,11 +448,11 @@
               <option value="walk">🌙 Walk &amp; Talk</option>
             </select>
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Added By</label>
             <select
               id="evAuthor"
-              class="w-full h-11 px-3 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1]"
+              class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1]"
             >
               <option value="Both">Both 💕</option>
               <option value="Dudu">Main (Dudu) 🐻</option>
@@ -444,22 +461,22 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Status</label>
             <select
               id="evStatus"
-              class="w-full h-11 px-3 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1]"
+              class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1]"
             >
               <option value="upcoming">Upcoming Plan</option>
               <option value="done">Done (Memory)</option>
             </select>
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Mood / Rating</label>
             <select
               id="evRating"
-              class="w-full h-11 px-3 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1]"
+              class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1]"
             >
               <option value="5">💕💕💕💕💕 (5/5 Perfect)</option>
               <option value="4">💕💕💕💕 (4/5 Lovely)</option>
@@ -517,63 +534,57 @@
     </div>
   </div>
 
-  <!-- BACKUP / SHARE MODAL -->
-  <div id="backupModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="soft-card rounded-3xl w-full max-w-md p-5 sm:p-6 pop-in">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-bold text-[#5C4033]">💾 Backup &amp; Share Notes</h3>
-        <button id="closeBackupModal" type="button" class="w-8 h-8 rounded-full bg-[#FFF0E6] text-[#6E4E3B] font-bold">✕</button>
-      </div>
-      <p class="text-xs font-medium text-[#8D6E63] mb-4 leading-relaxed">
-        Apny notes safe rakhny ya Zainab ko bhejny ke liye JSON file download karein, ya received file import karke merge karein.
-      </p>
-
-      <div class="space-y-2.5">
-        <button id="exportJsonBtn" type="button" class="btn-blush w-full h-11 rounded-2xl text-sm font-bold flex items-center justify-center gap-2">
-          <span>⬇️</span> Export Notes (.json)
-        </button>
-        <label class="w-full h-11 rounded-2xl border-2 border-dashed border-[#EAB8C9] bg-[#FFF5F8] hover:bg-[#FFEAF1] text-[#B84D72] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition">
-          <span>⬆️</span> Import &amp; Merge (.json)
-          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
-        </label>
-        <button id="resetDemoBtn" type="button" class="w-full h-9 rounded-xl text-xs font-bold text-[#9E7E72] hover:text-[#6E4E3B] hover:bg-[#FFF0E6] transition">
-          Restore sample meetup notes
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- COUPLE SETTINGS MODAL -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="soft-card rounded-3xl w-full max-w-md p-5 sm:p-6 pop-in">
+  <!-- COUPLE SETTINGS & DATA MODAL -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="soft-card rounded-3xl w-full max-w-md max-h-[88vh] overflow-y-auto p-5 sm:p-6 pop-in">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-[#5C4033]">⚙️ Couple Settings</h3>
         <button id="closeSettingsModal" type="button" class="w-8 h-8 rounded-full bg-[#FFF0E6] text-[#6E4E3B] font-bold">✕</button>
       </div>
       <form id="settingsForm" class="space-y-3.5">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Dudu Name</label>
-            <input id="setDudu" type="text" class="w-full h-10 px-3 rounded-xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033]" />
+            <input id="setDudu" type="text" class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1] focus:bg-white" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Bubu Name</label>
-            <input id="setBubu" type="text" class="w-full h-10 px-3 rounded-xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033]" />
+            <input id="setBubu" type="text" class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1] focus:bg-white" />
           </div>
         </div>
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Together Since (Start Date)</label>
-          <input id="setStartDate" type="date" class="w-full h-10 px-3 rounded-xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033]" />
+          <input id="setStartDate" type="date" class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1] focus:bg-white" />
         </div>
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs font-bold text-[#6E4E3B] mb-1">Cute Tagline</label>
-          <input id="setTagline" type="text" class="w-full h-10 px-3 rounded-xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033]" />
+          <input id="setTagline" type="text" class="w-full h-11 px-3.5 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-semibold text-[#5C4033] focus:outline-none focus:border-[#F48FB1] focus:bg-white" />
         </div>
-        <div class="flex justify-end gap-2 pt-2">
+        <div class="flex justify-end gap-2 pt-1">
           <button type="button" id="cancelSettingsBtn" class="h-10 px-4 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] text-sm font-bold text-[#6E4E3B]">Cancel</button>
-          <button type="submit" class="btn-blush h-10 px-5 rounded-2xl text-sm font-bold">Save</button>
+          <button type="submit" class="btn-blush h-10 px-5 rounded-2xl text-sm font-bold">Save Settings</button>
         </div>
       </form>
+
+      <!-- Download & Backup Data Section inside Settings -->
+      <div class="mt-5 pt-4 border-t border-[#F2DDD2]">
+        <h4 class="font-display text-sm font-bold text-[#5C4033] mb-1">💾 Download &amp; Backup Data</h4>
+        <p class="text-xs font-medium text-[#8D6E63] mb-3 leading-relaxed">
+          Apne meetup notes file ke tor pe download karein ya Zainab se mili file yahan import karein.
+        </p>
+        <div class="space-y-2.5">
+          <button id="exportJsonBtn" type="button" class="w-full h-11 rounded-2xl border border-[#F2DDD2] bg-[#FFF8F3] hover:bg-[#FFF0E6] text-[#5C4033] text-sm font-bold flex items-center justify-center gap-2 transition">
+            <span>⬇️</span> Download Data (.json)
+          </button>
+          <label class="w-full h-11 rounded-2xl border-2 border-dashed border-[#EAB8C9] bg-[#FFF5F8] hover:bg-[#FFEAF1] text-[#B84D72] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition">
+            <span>⬆️</span> Import &amp; Merge (.json)
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="resetDemoBtn" type="button" class="w-full h-9 rounded-xl text-xs font-bold text-[#9E7E72] hover:text-[#6E4E3B] hover:bg-[#FFF0E6] transition">
+            Restore sample meetup notes
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1220,14 +1231,7 @@
         renderAllNotes();
       });
 
-      // Backup modal
-      document.getElementById('openBackupBtn').addEventListener('click', () => {
-        document.getElementById('backupModal').classList.remove('hidden');
-      });
-      document.getElementById('closeBackupModal').addEventListener('click', () => {
-        document.getElementById('backupModal').classList.add('hidden');
-      });
-
+      // Download & Import Data (inside Settings modal)
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
         const data = JSON.stringify({ settings: state.settings, events: state.events }, null, 2);
         const blob = new Blob([data], { type: 'application/json' });
@@ -1267,7 +1271,7 @@
             }
             saveEvents();
             renderAll();
-            document.getElementById('backupModal').classList.add('hidden');
+            document.getElementById('settingsModal').classList.add('hidden');
             showToast(`Imported ${added} meetup note(s) 💕`);
           } catch (err) {
             showToast('Invalid JSON file');
@@ -1281,7 +1285,7 @@
         state.events = [...SAMPLE_EVENTS];
         saveEvents();
         renderAll();
-        document.getElementById('backupModal').classList.add('hidden');
+        document.getElementById('settingsModal').classList.add('hidden');
         showToast('Sample notes restored 🐻🤍');
       });
 
@@ -1309,7 +1313,7 @@
       });
 
       // Close modals on backdrop click
-      ['eventModal', 'deleteModal', 'backupModal', 'settingsModal'].forEach(id => {
+      ['eventModal', 'deleteModal', 'settingsModal'].forEach(id => {
         document.getElementById(id).addEventListener('click', e => {
           if (e.target.id === id) e.target.classList.add('hidden');
         });
